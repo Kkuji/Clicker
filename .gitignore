@@ -18,6 +18,8 @@ Thumbs.db
 *.ilk
 *.log
 [Bb]in
+/[Ll]ibrary/
+/[Uu]ser[Ss]ettings/
 [Dd]ebug*/
 *.lib
 *.sbr
@@ -27,5 +29,19 @@ _ReSharper*/
 [Tt]est[Rr]esult*
 .vs/
 .idea/
-#Nuget packages folder
-packages/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
