@@ -161,6 +161,9 @@ public class EcsStartup : MonoBehaviour
         }
 
         var businessEntities = new int[businessesDatabase.businesses.Length];
+        for (var i = 0; i < businessEntities.Length; i++)
+            businessEntities[i] = -1;
+
         foreach (var e in _world.Filter<BusinessComponent>().End())
         {
             ref var b = ref businessPool.Get(e);
@@ -173,7 +176,7 @@ public class EcsStartup : MonoBehaviour
             if (!IsValidBusinessId(bs.businessId)) continue;
 
             var entity = businessEntities[bs.businessId];
-            if (entity == 0) continue;
+            if (entity == -1) continue;
 
             ref var bus = ref businessPool.Get(entity);
             bus.Level = bs.level;

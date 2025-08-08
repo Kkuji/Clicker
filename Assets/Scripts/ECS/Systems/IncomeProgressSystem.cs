@@ -29,6 +29,9 @@ public class IncomeProgressSystem : IEcsRunSystem
             if (!EcsUtils.IsValidBusinessId(business.BusinessId, _database))
                 continue;
 
+            if (!business.IsPurchased)
+                continue;
+
             ref var progress = ref progressPool.Get(entity);
             var config = _database.businesses[business.BusinessId];
             progress.Timer += Time.deltaTime;
